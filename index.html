@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic calculator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="inputfield">
+            <input  class="inputbox" id="inputbox">
+        </div>
+        <div class="numberfield">
+            <div class="innercontainer">
+                <button id="btn" onclick="Value('7')" class="btn">7</button>
+                <button id="btn" onclick="Value('8')" class="btn">8</button>
+                <button id="btn" onclick="Value('9')" class="btn">9</button>
+                <button id="btn" onclick="Delete()" class="btn">DEL</button>
+                <button id="btn" onclick="cleardisplay()" class="btn">AC</button>
+            </div>
+            <div class="innercontainer">
+                <button id="btn" onclick="Value('4')" class="btn">4</button>
+                <button id="btn" onclick="Value('5')" class="btn">5</button>
+                <button id="btn" onclick="Value('6')" class="btn">6</button>
+                <button id="btn" onclick="Value('*')" class="btn">x</button>
+                <button id="btn" onclick="Value('/')" class="btn">/</button>
+            </div>
+           
+                
+            <div class="innercontainer">
+                <button id="btn" onclick="Value('1')" class="btn">1</button>
+                <button id="btn" onclick="Value('2')" class="btn">2</button>
+                <button id="btn" onclick="Value('3')" class="btn">3</button>
+                <button id="btn" onclick="Value('+')" class="btn">+</button>
+                <button id="btn" onclick="Value('-')" class="btn">-</button>
+            
+            </div>
+            <div class="innercontainer">  
+                <button id="btn" onclick="Value('0')" class="btn">0</button>
+                <button id="btn" onclick="calculate()" class="btn1">=</button>  
+            </div>
+        </div>
+    </div>
+    <script>
+        const input=document.getElementById("inputbox");
+        function Value(value){
+            input.value+=value;
+        }
+        function cleardisplay(){
+            input.value='';
+        }
+        function Delete(){
+            input.value=input.value.slice(0,-1);
+        }
+        function calculate(){
+            try{
+                input.value=eval(input.value);
+            }
+            catch(error){
+                input.value='Synatax Error';
+            }
+        }
+    </script>
+</body>
+</html>
